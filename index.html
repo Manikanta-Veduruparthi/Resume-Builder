@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Resume Builder</h1>
+        </header>
+
+        <!-- Form Section -->
+        <section id="form-section" class="active">
+            <form id="resume-form">
+                <div class="form-group">
+                    <h2>Personal Information</h2>
+                    <div class="grid-2">
+                        <div>
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" value="Rahul Sharma">
+                        </div>
+                        <div>
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" value="+91 98765 43210">
+                        </div>
+                        <div>
+                            <label>Email</label>
+                            <input type="email" id="email" value="rahul.sharma@email.com">
+                        </div>
+                        <div>
+                            <label>Location</label>
+                            <input type="text" id="location" value="Hyderabad, India">
+                        </div>
+                        <div>
+                            <label>LinkedIn (URL)</label>
+                            <input type="text" id="linkedin" value="linkedin.com/in/rahulsharma">
+                        </div>
+                        <div>
+                            <label>Portfolio (URL)</label>
+                            <input type="text" id="portfolio" value="www.rahulportfolio.dev">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h2>Professional Summary</h2>
+                    <textarea id="summary" rows="4" maxlength="300">Motivated Data Analyst skilled in Python, SQL, and Power BI with experience analyzing large datasets.</textarea>
+                    <div class="char-counter"><span id="summary-counter"></span>/300</div>
+                </div>
+
+                <div class="form-group">
+                    <h2>Skills (comma separated)</h2>
+                    <textarea id="skills" rows="3">Python, SQL, Power BI, Tableau, Excel, Machine Learning</textarea>
+                </div>
+
+                <div class="form-group">
+                    <h2>Work Experience</h2>
+                    <div id="experience-container">
+                        <div class="dynamic-entry" data-type="experience">
+                            <input type="text" class="exp-title" value="Data Analyst Intern" placeholder="Job Title">
+                            <input type="text" class="exp-company" value="Insight Analytics" placeholder="Company">
+                            <input type="text" class="exp-duration" value="Jan 2024 - Jun 2024" placeholder="Duration">
+                            <textarea class="exp-desc" rows="3" placeholder="Bullet point achievements">Analyzed customer behavior data from datasets containing over 50,000 records.
+Created interactive dashboards using Power BI to track business KPIs.</textarea>
+                            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-btn" id="add-exp-btn">+ Add Work Experience</button>
+                </div>
+
+                <div class="form-group">
+                    <h2>Projects</h2>
+                    <div id="projects-container">
+                        <div class="dynamic-entry" data-type="project">
+                            <input type="text" class="proj-title" value="Sales Forecasting Model" placeholder="Project Title">
+                            <input type="text" class="proj-tools" value="Python, Pandas, Scikit-learn" placeholder="Tools Used">
+                            <textarea class="proj-desc" rows="3" placeholder="Description">Built a predictive model to forecast sales trends based on historical volume.</textarea>
+                            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+                        </div>
+                        <div class="dynamic-entry" data-type="project">
+                            <input type="text" class="proj-title" value="Customer Churn Dashboard" placeholder="Project Title">
+                            <input type="text" class="proj-tools" value="SQL, Tableau" placeholder="Tools Used">
+                            <textarea class="proj-desc" rows="3" placeholder="Description">Analyzed customer churn patterns using complex SQL queries and built a dashboard.</textarea>
+                            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-btn" id="add-proj-btn">+ Add Project</button>
+                </div>
+
+                <div class="form-group">
+                    <h2>Education</h2>
+                    <textarea id="education" rows="2">B.Tech Computer Science - JNTU - 2021-2025 - CGPA 8.4</textarea>
+                </div>
+
+                <div class="form-group">
+                    <h2>Certifications</h2>
+                    <textarea id="certifications" rows="2">Google Data Analytics Certificate - 2024</textarea>
+                </div>
+
+                <div class="form-group">
+                    <h2>Languages (comma separated)</h2>
+                    <input type="text" id="languages" value="English, Hindi, Telugu">
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="primary-btn" id="generate-btn">Generate Resume</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Preview Section -->
+        <section id="preview-section" class="hidden">
+            <div class="action-buttons preview-actions">
+                <button type="button" class="secondary-btn" id="edit-btn"><i class="fas fa-edit"></i> Edit Resume</button>
+                <button type="button" class="primary-btn" id="download-btn"><i class="fas fa-download"></i> Download as PDF</button>
+            </div>
+            
+            <div class="resume-wrapper">
+                <div id="resume-preview" class="resume-template">
+                    <!-- Left Column -->
+                    <div class="left-col">
+                        <div class="contact-info">
+                            <h1 id="preview-name">Name</h1>
+                            <div class="contact-item"><i class="fas fa-phone"></i> <span id="preview-phone"></span></div>
+                            <div class="contact-item"><i class="fas fa-envelope"></i> <span id="preview-email"></span></div>
+                            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span id="preview-location"></span></div>
+                            <div class="contact-item"><i class="fab fa-linkedin"></i> <span id="preview-linkedin"></span></div>
+                            <div class="contact-item" id="portfolio-container"><i class="fas fa-globe"></i> <span id="preview-portfolio"></span></div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Skills</h3>
+                            <ul class="skills-list" id="preview-skills"></ul>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Education</h3>
+                            <div class="text-content" id="preview-education"></div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Certifications</h3>
+                            <div class="text-content" id="preview-certifications"></div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h3 class="section-title">Languages</h3>
+                            <ul class="skills-list" id="preview-languages"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="right-col">
+                        <div class="resume-section">
+                            <h3 class="section-title">Professional Summary</h3>
+                            <p class="text-content" id="preview-summary"></p>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Work Experience</h3>
+                            <div id="preview-experience" class="timeline"></div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Projects</h3>
+                            <div id="preview-projects" class="timeline"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
